@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 19:56:50 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/18 11:30:42 by nashena          ###   ########.fr       */
+/*   Updated: 2025/08/18 15:16:17 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,12 @@
 # define PHILO_H
 /* PROJECT INCLUDES */
 # include "library/libutils.h"
+
 /* LIBRARY INCLUDES */
 # include <pthread.h>
+# include <sys/time.h>
 
+/* DATA STRUCTURES */
 typedef struct s_data
 {
 	int				count_philo;
@@ -32,6 +35,22 @@ typedef struct s_data
 	pthread_mutex_t	write_lock;
 }	t_data;
 
+typedef struct s_philo
+{
+	t_data			*data;
+	pthread_mutex_t	*forks;
+	int				id;
+	int				eating;
+	int				meals_eaten;
+	long			last_meal;
+	int				left_fork;
+	int				right_fork;
+}	t_philo;
+
+/* FUNCTION PROTOTYPES */
 int		check_args(int argc, char **argv);
 void	init_data(t_data *data, char **argv);
+long	get_current_time(void);
+void	init_philos(t_philo *philos, t_data *data, pthread_mutex_t *forks, char **argv);
+void	init_forks(pthread_mutex_t *forks, int philo_num);
 #endif
