@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 19:56:50 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/18 15:16:17 by nashena          ###   ########.fr       */
+/*   Updated: 2025/08/18 17:57:04 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,4 +53,6 @@ void	init_data(t_data *data, char **argv);
 long	get_current_time(void);
 void	init_philos(t_philo *philos, t_data *data, pthread_mutex_t *forks, char **argv);
 void	init_forks(pthread_mutex_t *forks, int philo_num);
+void	*monitor(void *pointer);
+void	print_message(char *str, t_philo *philo, int id);
 #endif

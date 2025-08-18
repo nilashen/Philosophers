@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 20:04:11 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/18 11:52:42 by nashena          ###   ########.fr       */
+/*   Updated: 2025/08/18 16:47:50 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,4 +49,14 @@ long	get_current_time(void)
 	if (gettimeofday(&time, NULL) == -1)
 		write(2, "gettimeofday() error\n", 22);
 	return (time.tv_sec * 1000 + time.tv_usec / 1000);
+}
+void	print_message(char *str, t_philo *philo, int id)
+{
+	long	time;
+
+	pthread_mutex_lock(&philo->data->write_lock);
+	time = get_current_time() - philo->data->start_time;
+	if (!philo->data->dead)
+		ft_printf("%ld %d %s\n", time, id, str);
+	pthread_mutex_unlock(&philo->data->write_lock);
 }

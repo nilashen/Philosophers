@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 19:56:55 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/18 15:12:30 by nashena          ###   ########.fr       */
+/*   Updated: 2025/08/18 15:26:08 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@ int	main(int argc, char **argv)
 	t_data			data;
 	t_philo			*philos;
 	pthread_mutex_t	*forks;
+	pthread_t		monitor_thread;
 	
 	if (check_args(argc, argv) == 1)
 		return (1);
@@ -27,5 +28,7 @@ int	main(int argc, char **argv)
 		return (1);
 	init_forks(forks, data.count_philo);
 	init_philos(philos, &data, forks, argv);
+	if (pthread_create(&monitor_thread, NULL, &monitor, philos) != 0)
+		return (1);
 	return (0);
 }
