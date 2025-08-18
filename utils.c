@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 20:04:11 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/12 20:05:32 by nashena          ###   ########.fr       */
+/*   Updated: 2025/08/12 20:11:49 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	check_args(int argc, char **argv)
 		{
 			if (argv[i][j] < '0' || argv[i][j] > '9')
 			{
-				printf("Error: Invalid argument\n");
+				ft_printf("Error: Invalid argument\n");
 				return (1);
 			}
 		}
