@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 20:04:11 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/18 16:47:50 by nashena          ###   ########.fr       */
+/*   Updated: 2025/08/19 16:49:14 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,4 +59,13 @@ void	print_message(char *str, t_philo *philo, int id)
 	if (!philo->data->dead)
 		ft_printf("%ld %d %s\n", time, id, str);
 	pthread_mutex_unlock(&philo->data->write_lock);
+}
+int	ft_usleep(long long time)
+{
+	long long	start;
+
+	start = get_current_time();
+	while ((get_current_time() - start) < time)
+		usleep(500);
+	return (0);
 }

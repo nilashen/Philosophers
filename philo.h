@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 19:56:50 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/18 17:57:04 by nashena          ###   ########.fr       */
+/*   Updated: 2025/08/19 16:51:05 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ typedef struct s_data
 
 typedef struct s_philo
 {
+	pthread_t		thread;
 	t_data			*data;
 	pthread_mutex_t	*forks;
 	int				id;
@@ -55,4 +56,6 @@ void	init_philos(t_philo *philos, t_data *data, pthread_mutex_t *forks, char **a
 void	init_forks(pthread_mutex_t *forks, int philo_num);
 void	*monitor(void *pointer);
 void	print_message(char *str, t_philo *philo, int id);
+void	*philo_lifecycle(void *philosopher);
+int		ft_usleep(long long time);
 #endif

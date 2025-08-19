@@ -6,7 +6,7 @@
 #    By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/18 11:37:48 by nashena           #+#    #+#              #
-#    Updated: 2025/08/18 11:47:45 by nashena          ###   ########.fr        #
+#    Updated: 2025/08/19 13:26:20 by nashena          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,9 @@ LIBUTILS = $(LIBUTILS_DIR)/libutils.a
 
 SRCS = philo.c \
 		utils.c \
-		initialization.c 
+		initialization.c \
+		monitoring.c \
+		lifecycle.c 
 
 OBJS = $(SRCS:.c=.o)
 
