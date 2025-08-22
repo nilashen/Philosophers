@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 20:04:11 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/19 16:49:14 by nashena          ###   ########.fr       */
+/*   Updated: 2025/08/20 11:21:57 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,7 @@ void	print_message(char *str, t_philo *philo, int id)
 		ft_printf("%ld %d %s\n", time, id, str);
 	pthread_mutex_unlock(&philo->data->write_lock);
 }
+
 int	ft_usleep(long long time)
 {
 	long long	start;
@@ -68,4 +69,17 @@ int	ft_usleep(long long time)
 	while ((get_current_time() - start) < time)
 		usleep(500);
 	return (0);
+}
+void	destroy_all(t_data *data, pthread_mutex_t *forks, t_philo *philos)
+{
+	int	i;
+
+	i = -1;
+	while (++i < data->count_philo)
+		pthread_mutex_destroy(&forks[i]);
+	pthread_mutex_destroy(&data->dead_lock);
+	pthread_mutex_destroy(&data->meal_lock);
+	pthread_mutex_destroy(&data->write_lock);
+	free(forks);
+	free(philos);
 }

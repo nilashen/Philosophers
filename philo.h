@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 19:56:50 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/19 16:51:05 by nashena          ###   ########.fr       */
+/*   Updated: 2025/08/20 11:22:36 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ typedef struct s_data
 	pthread_mutex_t	dead_lock;
 	pthread_mutex_t	meal_lock;
 	pthread_mutex_t	write_lock;
-}	t_data;
+}					t_data;
 
 typedef struct s_philo
 {
@@ -46,16 +46,19 @@ typedef struct s_philo
 	long			last_meal;
 	int				left_fork;
 	int				right_fork;
-}	t_philo;
+}					t_philo;
 
 /* FUNCTION PROTOTYPES */
-int		check_args(int argc, char **argv);
-void	init_data(t_data *data, char **argv);
-long	get_current_time(void);
-void	init_philos(t_philo *philos, t_data *data, pthread_mutex_t *forks, char **argv);
-void	init_forks(pthread_mutex_t *forks, int philo_num);
-void	*monitor(void *pointer);
-void	print_message(char *str, t_philo *philo, int id);
-void	*philo_lifecycle(void *philosopher);
-int		ft_usleep(long long time);
+int					check_args(int argc, char **argv);
+void				init_data(t_data *data, char **argv);
+long				get_current_time(void);
+void				init_philos(t_philo *philos, t_data *data,
+						pthread_mutex_t *forks, char **argv);
+void				init_forks(pthread_mutex_t *forks, int philo_num);
+void				*monitor(void *pointer);
+void				print_message(char *str, t_philo *philo, int id);
+void				*philo_lifecycle(void *philosopher);
+int					ft_usleep(long long time);
+void				destroy_all(t_data *data, pthread_mutex_t *forks,
+						t_philo *philos);
 #endif

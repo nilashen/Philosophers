@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 15:41:43 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/18 17:56:27 by nashena          ###   ########.fr       */
+/*   Updated: 2025/08/20 11:43:08 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,8 @@
 static int	philosopher_dead(t_philo *philo, long time_to_die)
 {
 	pthread_mutex_lock(&philo->data->meal_lock);
-	if (get_current_time() - philo->last_meal >= time_to_die && philo->eating == 0)
+	if (get_current_time() - philo->last_meal >= time_to_die
+		&& philo->eating == 0)
 	{
 		pthread_mutex_unlock(&philo->data->meal_lock);
 		return (1);
@@ -70,13 +71,14 @@ static int	check_if_dead(t_philo *philos)
 }
 void	*monitor(void *pointer)
 {
+	ft_printf("Monitor started\n");
 	t_philo	*philos;
 
 	philos = (t_philo *)pointer;
 	while (1)
 	{
 		if (check_if_dead(philos) == 1 || check_if_all_ate(philos) == 1)
-			break;
+			break ;
 	}
 	return (NULL);
 }

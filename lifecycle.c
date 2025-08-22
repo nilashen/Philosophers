@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 13:23:12 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/19 19:17:37 by nashena          ###   ########.fr       */
+/*   Updated: 2025/08/20 11:53:07 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,16 +17,16 @@ static void	hold_forks(t_philo *philo)
 	if (philo->id % 2 == 0)
 	{
 		pthread_mutex_lock(&philo->forks[philo->right_fork]);
-		print_message("has taken a fork", philo, philo->id);
+		print_message("is hold a fork", philo, philo->id);
 		pthread_mutex_lock(&philo->forks[philo->left_fork]);
-		print_message("has taken a fork", philo, philo->id);
+		print_message("is hold a fork", philo, philo->id);
 	}
 	else
 	{
 		pthread_mutex_lock(&philo->forks[philo->left_fork]);
-		print_message("has taken a fork", philo, philo->id);
+		print_message("is hold a fork", philo, philo->id);
 		pthread_mutex_lock(&philo->forks[philo->right_fork]);
-		print_message("has taken a fork", philo, philo->id);
+		print_message("is hold a fork", philo, philo->id);
 	}
 }
 
