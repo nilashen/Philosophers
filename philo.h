@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 19:56:50 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/27 11:23:06 by nashena          ###   ########.fr       */
+/*   Updated: 2025/08/27 11:36:01 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@ typedef struct s_philo
 {
 	pthread_t		thread;
 	t_data			*data;
+	pthread_mutex_t	*forks;
 	int				id;
 	int				eating;
 	int				meals_eaten;
@@ -52,8 +53,7 @@ typedef struct s_philo
 int					check_args(int argc, char **argv);
 int					init_data(t_data *data, int argc, char **argv);
 long				get_current_time(void);
-void				init_philos(t_philo *philos, t_data *data,
-						pthread_mutex_t *forks, char **argv);
+int					init_philos(t_philo **philos, t_data *data);
 void				init_forks(pthread_mutex_t *forks, int philo_num);
 void				*monitor(void *pointer);
 void				print_message(char *str, t_philo *philo, int id);
