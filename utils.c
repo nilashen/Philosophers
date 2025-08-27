@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 20:04:11 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/20 11:21:57 by nashena          ###   ########.fr       */
+/*   Updated: 2025/08/27 12:20:35 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,18 +25,26 @@ int	check_args(int argc, char **argv)
 	i = 0;
 	while (++i < argc)
 	{
-		j = -1;
-		while (argv[i][++j])
+		j = 0;
+		if (argv[i][0] == '+')
+			j = 1;
+		if (argv[i][0] == '-')
+		{
+			ft_printf("Error: Arguments must be positive integers\n");
+			return (1);
+		}
+		while (argv[i][j])
 		{
 			if (argv[i][j] < '0' || argv[i][j] > '9')
 			{
-				ft_printf("Error: Invalid argument\n");
+				ft_printf("Error: Arguments must be numeric\n");
 				return (1);
 			}
+			j++;
 		}
 		if (ft_atoi(argv[i]) <= 0)
 		{
-			ft_printf("Error: Arguments must be positive integers\n");
+			ft_printf("Error: Arguments must be greater than zero\n");
 			return (1);
 		}
 	}
