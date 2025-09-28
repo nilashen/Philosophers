@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 13:23:12 by nashena           #+#    #+#             */
-/*   Updated: 2025/09/28 16:39:44 by nashena          ###   ########.fr       */
+/*   Updated: 2025/09/28 17:41:55 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,21 +64,26 @@ static int	eating(t_philo *philo)
 	pthread_mutex_unlock(&philo->forks[philo->right_fork]);
 	return (1);
 }
+static void	philo_sleep(t_philo *philo)
+{
+	print_message(philo, "is sleeping");
+	ft_usleep(philo->data->time_to_sleep);
+}
 
-void	*philo_lifecycle(void *philosopher)
+static void	think(t_philo *philo)
+{
+	print_message(philo, "is thinking");
+	if (philo->data->count_philo % 2 == 1)
+		ft_usleep(philo->data->time_to_eat / 2);
+}
+void	*philo_lifecycle(void *arg)
 {
 	t_philo	*philo;
 
-	philo = (t_philo *)philosopher;
-	if (philo->data->count_philo == 1)
-	{
-		print_message(philo,"is hold a fork");
-		ft_usleep(philo->data->time_to_die);
-		print_message(philo,"died");
-		return (NULL);
-	}
+	philo = (t_philo *)arg;
 	if (philo->id % 2 == 0)
-		ft_usleep(1);
+		ft_usleep(philo->data->time_to_eat / 2);
+	
 	while (1)
 	{
 		pthread_mutex_lock(&philo->data->dead_lock);
@@ -88,10 +93,23 @@ void	*philo_lifecycle(void *philosopher)
 			break ;
 		}
 		pthread_mutex_unlock(&philo->data->dead_lock);
-		eating(philo);
-		print_message(philo,"is sleeping");
-		ft_usleep(philo->data->time_to_sleep);
-		print_message(philo,"is thinking");
+		
+		pthread_mutex_lock(&philo->data->meal_lock);
+		if (philo->data->must_eat != -1 && philo->meals_eaten >= philo->data->must_eat)
+		{
+			pthread_mutex_unlock(&philo->data->meal_lock);
+			break ;
+		}
+		pthread_mutex_unlock(&philo->data->meal_lock);
+		
+		if (!eating(philo))
+			break ;
+		
+		if (philo->data->count_philo == 1)
+			break ;
+		
+		philo_sleep(philo);
+		think(philo);
 	}
 	return (NULL);
 }
