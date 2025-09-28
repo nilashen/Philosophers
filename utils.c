@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 20:04:11 by nashena           #+#    #+#             */
-/*   Updated: 2025/09/28 13:24:54 by nashena          ###   ########.fr       */
+/*   Updated: 2025/09/28 13:48:12 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,16 +78,23 @@ int	ft_usleep(long long time)
 		usleep(500);
 	return (0);
 }
-void	destroy_all(t_data *data, pthread_mutex_t *forks, t_philo *philos)
+void	destroy_all(t_philo *philos, t_data *data)
 {
 	int	i;
 
-	i = -1;
-	while (++i < data->count_philo)
-		pthread_mutex_destroy(&forks[i]);
+	if (data->forks)
+	{
+		i = 0;
+		while (i < data->count_philo)
+		{
+			pthread_mutex_destroy(&data->forks[i]);
+			i++;
+		}
+		free(data->forks);
+	}
 	pthread_mutex_destroy(&data->dead_lock);
 	pthread_mutex_destroy(&data->meal_lock);
 	pthread_mutex_destroy(&data->write_lock);
-	free(forks);
-	free(philos);
+	if (philos)
+		free(philos);
 }

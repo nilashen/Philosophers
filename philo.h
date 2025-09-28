@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 19:56:50 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/27 11:36:01 by nashena          ###   ########.fr       */
+/*   Updated: 2025/09/28 13:46:44 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,5 @@ void				*monitor(void *pointer);
 void				print_message(char *str, t_philo *philo, int id);
 void				*philo_lifecycle(void *philosopher);
 int					ft_usleep(long long time);
-void				destroy_all(t_data *data, pthread_mutex_t *forks,
-						t_philo *philos);
+void				destroy_all(t_philo *philos, t_data *data);
 #endif
