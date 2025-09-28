@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 20:04:11 by nashena           #+#    #+#             */
-/*   Updated: 2025/09/28 13:48:12 by nashena          ###   ########.fr       */
+/*   Updated: 2025/09/28 16:28:36 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,25 +58,29 @@ long	get_current_time(void)
 		write(2, "gettimeofday() error\n", 22);
 	return (time.tv_sec * 1000 + time.tv_usec / 1000);
 }
-void	print_message(char *str, t_philo *philo, int id)
+void	print_message(t_philo *philo, char *status)
 {
-	long	time;
+	long long	time;
 
 	pthread_mutex_lock(&philo->data->write_lock);
+	pthread_mutex_lock(&philo->data->dead_lock);
 	time = get_current_time() - philo->data->start_time;
 	if (!philo->data->dead)
-		ft_printf("%ld %d %s\n", time, id, str);
+	{
+		time = get_current_time() - philo->data->start_time;
+		ft_printf("%lld %d %s\n", time, philo->id, status);
+	}
+	pthread_mutex_lock(&philo->data->dead_lock);
 	pthread_mutex_unlock(&philo->data->write_lock);
 }
 
-int	ft_usleep(long long time)
+void	ft_usleep(long long time)
 {
 	long long	start;
 
 	start = get_current_time();
 	while ((get_current_time() - start) < time)
 		usleep(500);
-	return (0);
 }
 void	destroy_all(t_philo *philos, t_data *data)
 {
