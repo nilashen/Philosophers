@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 20:04:11 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/27 12:20:35 by nashena          ###   ########.fr       */
+/*   Updated: 2025/09/28 13:24:54 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	check_args(int argc, char **argv)
 			}
 			j++;
 		}
-		if (ft_atoi(argv[i]) <= 0)
+		if (ft_atoi(argv[i]) <= 0 && i != 5) 
 		{
 			ft_printf("Error: Arguments must be greater than zero\n");
 			return (1);
