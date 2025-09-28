@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 19:56:55 by nashena           #+#    #+#             */
-/*   Updated: 2025/09/28 18:22:39 by nashena          ###   ########.fr       */
+/*   Updated: 2025/09/28 18:44:02 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,10 +45,10 @@ int	main(int argc, char **argv)
 		destroy_all(philos, &data);
 		return (1);
 	}
-	i = -1;
 	pthread_join(monitor_thread, NULL);
 	i = -1;
 	while (++i < data.count_philo)
 		pthread_join(philos[i].thread, NULL);
+	destroy_all(philos, &data);
 	return (0);
 }
