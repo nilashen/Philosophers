@@ -59,7 +59,8 @@ PRINTF_SRC = ft_printf \
 			 ft_print_num \
 			 ft_print_hex \
 			 ft_print_ptr \
-			 ft_print_us
+			 ft_print_us \
+			 ft_print_lld
 
 # get_next_line source files
 GNL_SRC = get_next_line \
