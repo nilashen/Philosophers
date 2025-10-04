@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 15:41:43 by nashena           #+#    #+#             */
-/*   Updated: 2025/10/04 13:24:14 by nashena          ###   ########.fr       */
+/*   Updated: 2025/10/04 16:47:56 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ int	check_if_all_ate(t_philo *philos, t_data *data)
 
 	if (data->must_eat == -1)
 		return (0);
-		
 	finished_count = 0;
 	i = 0;
 	while (i < data->count_philo)
@@ -57,7 +56,8 @@ int	check_if_dead(t_philo *philos, t_data *data)
 			data->dead = 1;
 			pthread_mutex_unlock(&data->dead_lock);
 			pthread_mutex_lock(&data->write_lock);
-			ft_printf("%lld %d died\n", get_current_time() - data->start_time, philos[i].id);
+			ft_printf("%lld %d died\n", get_current_time() - data->start_time,
+				philos[i].id);
 			pthread_mutex_unlock(&data->write_lock);
 			return (1);
 		}
@@ -66,6 +66,7 @@ int	check_if_dead(t_philo *philos, t_data *data)
 	}
 	return (0);
 }
+
 void	*monitor(void *arg)
 {
 	t_philo	*philos;

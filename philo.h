@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 19:56:50 by nashena           #+#    #+#             */
-/*   Updated: 2025/10/04 13:23:48 by nashena          ###   ########.fr       */
+/*   Updated: 2025/10/04 16:30:27 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define PHILO_H
 /* PROJECT INCLUDES */
 # include "library/libutils.h"
-
 
 /* LIBRARY INCLUDES */
 # include <pthread.h>
@@ -28,7 +27,7 @@ typedef struct s_data
 	int				time_to_eat;
 	int				time_to_sleep;
 	int				must_eat;
-	long long			start_time;
+	long long		start_time;
 	int				dead;
 	int				finished;
 	pthread_mutex_t	*forks;
@@ -44,7 +43,7 @@ typedef struct s_philo
 	int				id;
 	int				eating;
 	int				meals_eaten;
-	long long			last_meal;
+	long long		last_meal;
 	int				left_fork;
 	int				right_fork;
 }					t_philo;

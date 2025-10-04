@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 13:51:04 by nashena           #+#    #+#             */
-/*   Updated: 2025/10/04 13:58:14 by nashena          ###   ########.fr       */
+/*   Updated: 2025/10/04 15:49:29 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	ft_print_lld(long long num)
 {
-	int print_count;
+	int	print_count;
 
 	print_count = 0;
 	if (num == -9223372036854775807LL - 1)

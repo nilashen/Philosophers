@@ -6,11 +6,11 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 15:13:20 by nashena           #+#    #+#             */
-/*   Updated: 2025/07/30 09:55:31 by nashena          ###   ########.fr       */
+/*   Updated: 2025/10/04 15:38:23 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
- #include "libutils.h"
+#include "libutils.h"
 
 int	ft_putchar(int c)
 {
