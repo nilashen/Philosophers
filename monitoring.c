@@ -6,13 +6,13 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 15:41:43 by nashena           #+#    #+#             */
-/*   Updated: 2025/09/28 18:36:44 by nashena          ###   ########.fr       */
+/*   Updated: 2025/10/04 13:24:14 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-static int	check_if_all_ate(t_philo *philos, t_data *data)
+int	check_if_all_ate(t_philo *philos, t_data *data)
 {
 	int	i;
 	int	finished_count;
@@ -40,7 +40,7 @@ static int	check_if_all_ate(t_philo *philos, t_data *data)
 	return (0);
 }
 
-static int	check_if_dead(t_philo *philos, t_data *data)
+int	check_if_dead(t_philo *philos, t_data *data)
 {
 	int			i;
 	long long	time_since_meal;
@@ -57,7 +57,7 @@ static int	check_if_dead(t_philo *philos, t_data *data)
 			data->dead = 1;
 			pthread_mutex_unlock(&data->dead_lock);
 			pthread_mutex_lock(&data->write_lock);
-			printf("%lld %d died\n", get_current_time() - data->start_time, philos[i].id);
+			ft_printf("%lld %d died\n", get_current_time() - data->start_time, philos[i].id);
 			pthread_mutex_unlock(&data->write_lock);
 			return (1);
 		}

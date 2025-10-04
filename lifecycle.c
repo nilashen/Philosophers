@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 13:23:12 by nashena           #+#    #+#             */
-/*   Updated: 2025/09/28 17:41:55 by nashena          ###   ########.fr       */
+/*   Updated: 2025/09/28 19:12:56 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,21 +47,19 @@ static int	eating(t_philo *philo)
 		pthread_mutex_unlock(&philo->data->meal_lock);
 		pthread_mutex_unlock(&philo->data->forks[philo->left_fork]);
 		pthread_mutex_unlock(&philo->data->forks[philo->right_fork]);
-		return (0);
+		return (0); 
 	}
 	philo->eating = 1;
 	philo->last_meal = get_current_time();
-	pthread_mutex_lock(&philo->data->meal_lock);
-	print_message(philo, "is eating");
-	ft_usleep(philo->data->time_to_eat);
 	pthread_mutex_unlock(&philo->data->meal_lock);
+	print_message(philo, "is eating");
 	ft_usleep(philo->data->time_to_eat);
 	pthread_mutex_lock(&philo->data->meal_lock);
 	philo->eating = 0;
 	philo->meals_eaten++;
 	pthread_mutex_unlock(&philo->data->meal_lock);
-	pthread_mutex_unlock(&philo->forks[philo->left_fork]);
-	pthread_mutex_unlock(&philo->forks[philo->right_fork]);
+	pthread_mutex_unlock(&philo->data->forks[philo->left_fork]);
+	pthread_mutex_unlock(&philo->data->forks[philo->right_fork]);
 	return (1);
 }
 static void	philo_sleep(t_philo *philo)

@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 20:04:11 by nashena           #+#    #+#             */
-/*   Updated: 2025/09/28 16:28:36 by nashena          ###   ########.fr       */
+/*   Updated: 2025/10/04 13:24:06 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int	check_args(int argc, char **argv)
 	}
 	return (0);
 }
-long	get_current_time(void)
+long long	get_current_time(void)
 {
 	struct timeval	time;
 
@@ -64,13 +64,12 @@ void	print_message(t_philo *philo, char *status)
 
 	pthread_mutex_lock(&philo->data->write_lock);
 	pthread_mutex_lock(&philo->data->dead_lock);
-	time = get_current_time() - philo->data->start_time;
 	if (!philo->data->dead)
 	{
 		time = get_current_time() - philo->data->start_time;
 		ft_printf("%lld %d %s\n", time, philo->id, status);
 	}
-	pthread_mutex_lock(&philo->data->dead_lock);
+	pthread_mutex_unlock(&philo->data->dead_lock);
 	pthread_mutex_unlock(&philo->data->write_lock);
 }
 

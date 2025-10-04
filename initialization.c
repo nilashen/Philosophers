@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 11:23:59 by nashena           #+#    #+#             */
-/*   Updated: 2025/08/27 11:39:33 by nashena          ###   ########.fr       */
+/*   Updated: 2025/10/04 12:07:44 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,10 +40,10 @@ int	init_data(t_data *data, int argc, char **argv)
 		}
 		i++;
 	}
-	if (pthread_mutex_init(&data->dead_lock, NULL) ||
-	pthread_mutex_init(&data->meal_lock, NULL) ||
-	pthread_mutex_init(&data->write_lock, NULL))
-		return(1);
+	if (pthread_mutex_init(&data->write_lock, NULL) ||
+		pthread_mutex_init(&data->dead_lock, NULL) ||
+		pthread_mutex_init(&data->meal_lock, NULL))
+			return(1);
 	return(0);
 }
 int	init_philos(t_philo **philos, t_data *data)
@@ -66,13 +66,4 @@ int	init_philos(t_philo **philos, t_data *data)
 		i++;
 	}
 	return (0);
-}
-
-void	init_forks(pthread_mutex_t *forks, int philo_num)
-{
-	int	i;
-
-	i = -1;
-	while (++i < philo_num)
-		pthread_mutex_init(&forks[i], NULL);
 }
