@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 13:23:12 by nashena           #+#    #+#             */
-/*   Updated: 2025/10/04 17:58:21 by nashena          ###   ########.fr       */
+/*   Updated: 2025/10/13 10:01:14 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ static int	eating(t_philo *philo)
 	return (1);
 }
 
-static int	check_death(t_philo *philo)
+static int	check_termination_conditions(t_philo *philo)
 {
 	pthread_mutex_lock(&philo->data->dead_lock);
 	if (philo->data->dead)
@@ -73,11 +73,6 @@ static int	check_death(t_philo *philo)
 		return (1);
 	}
 	pthread_mutex_unlock(&philo->data->dead_lock);
-	return (0);
-}
-
-static int	check_meals(t_philo *philo)
-{
 	pthread_mutex_lock(&philo->data->meal_lock);
 	if (philo->data->must_eat != -1
 		&& philo->meals_eaten >= philo->data->must_eat)
@@ -112,7 +107,7 @@ void	*philo_lifecycle(void *arg)
 		ft_usleep(philo->data->time_to_eat / 2);
 	while (1)
 	{
-		if (check_death(philo) || check_meals(philo))
+		if (check_termination_conditions(philo))
 			break ;
 		if (!perform_lifecycle_step(philo))
 			break ;

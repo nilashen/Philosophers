@@ -99,7 +99,6 @@ $(NAME): $(OBJS)
 
 # Compile object files
 %.o: %.c
-	@echo "$(YELLOW)Compiling $<...$(NC)"
 	@$(CC) $(CFLAGS) -c $< -o $@
 
 # Create directories if they don't exist
